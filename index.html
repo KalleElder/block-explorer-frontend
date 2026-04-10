@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mint Explorer | Ethereum Wallet Dashboard på Sepolia</title>
+    <meta
+      name="description"
+      content="Mint Explorer är en Ethereum dashboard där du kan ansluta MetaMask, hämta saldo i ETH, se blocknummer och testa transaktioner på Sepolia."
+    />
+    <meta
+      name="keywords"
+      content="Mint Explorer, Ethereum dashboard, Sepolia, MetaMask, ethers.js, block explorer, wallet dashboard, ETH saldo, testnet, JavaScript blockchain"
+    />
+    <meta name="author" content="Kalle Wikström" />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <div class="dashboard-header">
+        <div>
+          <div class="logo-badge">
+            <span class="logo-dot"></span>
+            Mint Explorer
+          </div>
+        </div>
+
+        <button id="themeToggle" class="theme-toggle">🌙</button>
+      </div>
+
+      <section class="hero-section">
+        <div class="hero-content">
+          <p class="eyebrow">Ethereum Wallet Dashboard</p>
+          <h1>Välkommen till Mint Explorer</h1>
+          <p class="intro hero-text">
+            Mint Explorer är byggd för att göra det enklare att förstå hur man jobbar med Ethereum i praktiken.
+            Här kan du ansluta din wallet, hämta saldo, se blocknummer och testa att skicka transaktioner på Sepolia.
+          </p>
+
+          <div class="hero-actions">
+            <button id="connectWalletBtn" class="hero-btn">Anslut MetaMask</button>
+            <a href="#dashboard" class="hero-link">Gå till dashboard</a>
+          </div>
+        </div>
+
+        <div class="hero-side card hero-card">
+          <h2>Snabb överblick</h2>
+          <div class="mini-stat-list">
+            <div class="mini-stat">
+              <span>Nätverk</span>
+              <strong id="networkStat">Sepolia Testnet</strong>
+            </div>
+            <div class="mini-stat">
+              <span>Status</span>
+              <strong id="appStateStat">Redo</strong>
+            </div>
+            <div class="mini-stat">
+              <span>Teknik</span>
+              <strong>Ethers.js + MetaMask</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="platform-info">
+        <div class="info-box">
+          <h2>En enkel väg in i Ethereum</h2>
+          <p>
+            Tanken med Mint Explorer är att samla de viktigaste funktionerna på ett ställe så att det blir lättare att testa och förstå hur en frontend kan kommunicera med blockkedjan.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <h2>Byggd som en dashboard</h2>
+          <p>
+            Målet med Mint Explorer är att göra informationen från blockkedjan mer lättförståelig. Därför har jag valt att bygga upp sidan som en dashboard i stället för en vanlig webbsida, så att allt blir tydligare och enklare att använda.
+          </p>
+        </div>
+      </section>
+
+      <section class="quick-stats">
+        <div class="stat">
+          <span>Nätverk</span>
+          <strong>Sepolia Testnet</strong>
+        </div>
+        <div class="stat">
+          <span>Wallet status</span>
+          <strong id="walletStatText">Inte ansluten</strong>
+        </div>
+        <div class="stat">
+          <span>Funktioner</span>
+          <strong>Saldo, block och transaktioner</strong>
+        </div>
+      </section>
+
+      <div class="grid" id="dashboard">
+        <section class="card card-half card--highlight">
+          <h2>Anslut wallet</h2>
+          <p class="section-text">
+            Börja med att ansluta din MetaMask-wallet för att kunna använda funktionerna i appen och testa mot Sepolia.
+          </p>
+          <button id="connectWalletBtnSecondary">Anslut MetaMask</button>
+          <button id="copyWalletBtn" class="secondary-btn">Kopiera adress</button>
+          <div class="wallet-box">
+            <p id="walletStatus">Ingen wallet ansluten</p>
+          </div>
+        </section>
+
+        <section class="card card-half">
+          <h2>Antal block</h2>
+          <p class="section-text">
+            Här kan du hämta det senaste blocknumret och få en direkt bild av blockkedjans aktuella läge på testnätverket.
+          </p>
+          <button id="getBlockNumberBtn">Visa antal block</button>
+          <div class="result-box">
+            <p id="blockNumberResult">Blocknummer: -</p>
+          </div>
+        </section>
+
+        <section class="card card-half">
+          <h2>Hämta saldo</h2>
+          <p class="section-text">
+            Skriv in en Ethereum-adress för att hämta aktuell balans. Saldot visas i ETH direkt i gränssnittet.
+          </p>
+          <label for="addressInput">Ethereum-adress</label>
+          <input id="addressInput" type="text" placeholder="0x..." />
+          <button id="getBalanceBtn">Hämta saldo</button>
+          <div class="result-box">
+            <p id="balanceResult">Saldo: -</p>
+          </div>
+        </section>
+
+        <section class="card card-half">
+          <h2>Skicka transaktion</h2>
+          <p class="section-text">
+            Här kan du testa att skapa en transaktion genom att fylla i mottagaradress och belopp i ETH och sedan skicka den via MetaMask.
+          </p>
+          <label for="toInput">Mottagaradress</label>
+          <input id="toInput" type="text" placeholder="0x..." />
+
+          <label for="amountInput">Belopp i ETH</label>
+          <input id="amountInput" type="number" step="0.0001" placeholder="0.01" />
+
+          <button id="sendTransactionBtn">Skicka transaktion</button>
+          <div class="result-box">
+            <p id="txResult">Transaktion: -</p>
+          </div>
+        </section>
+
+        <section class="card card-full">
+          <h2>Status</h2>
+          <p class="section-text">
+            Här visas information om vad som händer i appen, till exempel när något laddas, när en transaktion skickas eller om något behöver rättas till.
+          </p>
+          <div class="status-box" id="statusBox">
+            <span id="statusSpinner" class="spinner hidden"></span>
+            <p id="statusMessage">Appen är redo.</p>
+          </div>
+        </section>
+
+        <section class="card card-full">
+          <h2>Om Mint Explorer</h2>
+          <p class="section-text">
+            Mint Explorer är byggd med HTML, CSS och JavaScript och använder ethers.js tillsammans med MetaMask för att hämta och skicka data mot Ethereum.
+            Projektet använder Sepolia som testnätverk och är uppdelat i flera moduler för att hålla koden tydlig, enkel att följa och lättare att bygga vidare på.
+          </p>
+        </section>
+      </div>
+
+      <footer class="site-footer">
+        <p>Mint Explorer • Byggd med JavaScript, ethers.js och MetaMask • Sepolia Testnet</p>
+      </footer>
+    </main>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>
